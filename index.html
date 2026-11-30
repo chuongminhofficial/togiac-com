@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="vi" dir="ltr" data-type="software" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tố Giác Số (togiac.com) — Cổng Tra cứu Cảnh báo Lừa đảo &amp; Hồ sơ Uy tín Cộng đồng</title>
+  <meta name="description" content="Cổng tìm kiếm cộng đồng kiểm tra nhanh số điện thoại, số tài khoản ngân hàng, CCCD, mã VietQR, tên miền nghi vấn lừa đảo, xác minh hồ sơ thành viên uy tín và tích hợp Open REST API.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://togiac.com/">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tố Giác Số">
+  <meta property="og:title" content="Tố Giác Số — Cổng Tra cứu Cảnh báo Lừa đảo &amp; Hồ sơ Uy tín Cộng đồng">
+  <meta property="og:description" content="Kiểm tra nhanh SĐT, số tài khoản, CCCD, mã VietQR, tên miền giả mạo và xác minh Thành viên uy tín. Phản hồi dưới 1ms với Redis L1/L2 &amp; Go Gateway.">
+  <meta property="og:url" content="https://togiac.com/">
+  <meta property="og:image" content="https://togiac.com/og-image?type=home">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./assets/landing.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Tố Giác Số",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, REST API",
+    "url": "https://togiac.com/",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "VND" },
+    "publisher": { "@type": "Organization", "name": "Chương Minh Studio" }
+  }
+  </script>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("togiac_landing_theme");
+        if (t === "dark" || (!t && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body id="top">
+  <header class="nav" id="site-nav">
+    <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+    <div class="wrap nav__bar">
+      <a class="brand" href="#top" aria-label="Tố Giác Số — Về đầu trang">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.27,47,25.53a8,8,0,0,0,4.2,0c1-.26,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm-34.34,69.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+        </span>
+        <span>Tố Giác Số</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Điều hướng trang giới thiệu">
+        <a href="#tinh-nang">Tính năng bảo vệ</a>
+        <a href="#kien-truc-api">Kiến trúc &amp; Open API</a>
+        <a href="#minh-bach">Pháp lý &amp; Câu hỏi</a>
+        <a href="https://togiac.com/thanh-vien-uy-tin">Thành viên uy tín</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button type="button" class="icon-btn" id="btn-theme" aria-label="Đổi giao diện Sáng / Tối" title="Đổi chế độ Sáng / Tối">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23Z"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg>
+        </button>
+        <a class="btn btn-primary" href="https://togiac.com/">Mở cổng tra cứu</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Section 1: Hero & Interactive Live SERP App-Frame -->
+    <section class="hero" id="gioi-thieu">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <h1 class="hero__title">Tra cứu cảnh báo lừa đảo &amp; xác minh hồ sơ uy tín trước khi chuyển tiền</h1>
+          <p class="hero__lead">
+            Cổng tìm kiếm cộng đồng chuẩn hóa theo trải nghiệm Google Search giúp kiểm tra tức thì số tài khoản ngân hàng, số điện thoại, CCCD, biên lai VietQR, tên miền giả mạo và danh bạ chuyên gia tích xanh tại Việt Nam.
+          </p>
+
+          <form class="hero-search-group" id="landing-search-form" action="https://togiac.com/" method="get">
+            <label class="search-field-label" for="landing-search-input">Nhập số tài khoản, SĐT, CCCD, @handle hoặc tên miền cần tra cứu</label>
+            <div class="hero-search">
+              <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
+              <input type="search" id="landing-search-input" name="q" value="190368889999" autocomplete="off" inputmode="text" placeholder="VD: 190368889999 hoặc @lehoangphuc_sec">
+              <button type="submit" class="btn btn-primary">Tra cứu ngay</button>
+            </div>
+            <span class="sr-only" role="status" aria-live="polite" id="landing-search-status">Đang hiển thị mẫu tra cứu 190368889999</span>
+          </form>
+
+          <div class="sample-bar" aria-label="Ví dụ xem thử nhanh">
+            <span class="sample-bar__label">Thử mẫu trực tiếp:</span>
+            <a href="#mock-dossier" class="sample-chip is-active mono" data-sample-q="190368889999">190368889999</a>
+            <a href="#mock-dossier" class="sample-chip mono" data-sample-q="@lehoangphuc_sec">@lehoangphuc_sec</a>
+            <a href="#mock-dossier" class="sample-chip mono" data-sample-q="dichvucong-capnhat-vneid.com">dichvucong-capnhat-vneid.com</a>
+          </div>
+
+          <div class="hero__actions">
+            <a class="btn btn-secondary" href="https://togiac.com/developers">Xem tài liệu Open API</a>
+          </div>
+
+          <div class="hero__facts tabular">
+            <span>
+              <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+              Phản hồi &lt; 0.3 ms (Redis L1/L2)
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+              Tuân thủ Nghị định 13/2023/NĐ-CP
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+              Gỡ tin &amp; đính chính 100% miễn phí (0đ)
+            </span>
+          </div>
+        </div>
+
+        <div class="app-frame" aria-label="Mô phỏng trực tiếp bảng tổng quan kết quả Tố Giác Số">
+          <div class="app-frame__chrome">
+            <span class="app-frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="app-frame__url mono" id="mock-url">togiac.com/ho-so/TG-DEMO-101A</span>
+            <span class="app-frame__latency mono tabular" id="mock-latency">0.18 ms · Redis L1</span>
+          </div>
+          <div class="app-frame__body">
+            <article class="mock-dossier" id="mock-dossier" data-tone="danger">
+              <div class="mock-dossier__top">
+                <div>
+                  <span class="mock-tag" id="mock-tag" data-tone="danger">
+                    <span id="mock-tag-text">Cảnh báo rủi ro cao — Đã duyệt chứng từ</span>
+                  </span>
+                  <div class="mock-title">
+                    <span class="mono" id="mock-title-text">TCB 1903****9999</span>
+                    <span class="mock-tick" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path fill-rule="evenodd" d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82ZM174.63,106.63l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L113,145.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+                    </span>
+                  </div>
+                </div>
+                <div class="mock-score tabular" id="mock-score" data-tone="danger">
+                  <strong id="mock-score-val">94/100</strong>
+                  <span id="mock-score-lbl">MỨC RỦI RO</span>
+                </div>
+              </div>
+
+              <dl class="mock-kpis tabular" id="mock-kpis">
+                <div><dt>Chủ thể ghi nhận</dt><dd>Trần Q*** K**</dd></div>
+                <div><dt>Thiệt hại cộng gộp</dt><dd>48.500.000 ₫</dd></div>
+                <div><dt>Đồng thuận cộng đồng</dt><dd>4.9 ★ · 24 đánh giá</dd></div>
+              </dl>
+
+              <p class="mock-desc" id="mock-desc">
+                Đối tượng dẫn dụ nạn nhân vào nhóm Telegram điều phối đơn hàng ảo, hai đơn nhỏ đầu hoàn tiền đúng hẹn, đến đơn 48,5 triệu đồng thì báo sai cú pháp để chiếm đoạt.
+              </p>
+
+              <div class="mock-foot">
+                <span id="mock-verified">Đối chiếu bởi Trung tâm An toàn Giao dịch VietQR</span>
+                <a id="mock-live-link" href="https://togiac.com/?q=TG-DEMO-101A">Xem hồ sơ thực tế →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 4 Core Protection Pillars -->
+    <section class="section section--alt" id="tinh-nang">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Bốn lớp đối chiếu bảo vệ giao dịch số cho cộng đồng Việt Nam</h2>
+          <p>Kết hợp tra cứu đa định danh, bóc tách mã QR chuyển khoản, xác thực danh tính chuyên gia uy tín và quy trình khiếu nại hai chiều minh bạch.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm0,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48ZM200,40H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-56,72V144a8,8,0,0,1,16,0v32a8,8,0,0,1-16,0Zm72-16a8,8,0,0,1-8,8H184v40a8,8,0,0,1-8,8H144a8,8,0,0,1,0-16h24V144a8,8,0,0,1,16,0v8h24A8,8,0,0,1,216,160Z"/></svg>
+            </span>
+            <h3>Tra cứu Đa định danh &amp; Giải mã Biên lai VietQR</h3>
+            <p>Tự động phân loại SĐT, số tài khoản ngân hàng, CCCD 12 số, tên miền nghi vấn hoặc tải ảnh chụp biên lai / quét Camera để tách chuẩn EMVCo VietQR trước khi bấm chuyển tiền.</p>
+            <div class="pillar-fragment">
+              <strong class="mono">0002010102123857... → TCB 1903****9999</strong>
+              <span class="pillar-badge">Tự động nhận diện</span>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path fill-rule="evenodd" d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82ZM174.63,106.63l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L113,145.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+            </span>
+            <h3>Danh bạ Thành viên &amp; Đối tác Xác thực Tích xanh</h3>
+            <p>Mỗi chuyên gia pháp lý, kỹ sư bảo mật và đối tác đối soát đều có hồ sơ công khai kèm ảnh hoạt động chuyên môn, tên miền chính chủ và mã QR định danh chống mạo danh Zalo/Telegram.</p>
+            <div class="pillar-fragment">
+              <strong class="mono">/thanh-vien/lehoangphuc_sec</strong>
+              <span class="pillar-badge">Đã thẩm định tên miền</span>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Zm-80-84a28,28,0,0,0-8,54.83V192a8,8,0,0,0,16,0V178.83A28,28,0,0,0,128,124Z"/></svg>
+            </span>
+            <h3>Bảo mật Định danh theo Nghị định 13/2023/NĐ-CP</h3>
+            <p>Định danh nhạy cảm được băm mù một chiều bằng HMAC-SHA256 để tra cứu tốc độ cao và mã hóa AES-256-GCM trong kho lưu trữ; giao diện công khai tự động che khuất thông tin nhân chứng.</p>
+            <div class="pillar-fragment">
+              <strong class="mono">HMAC-SHA256 + AES-256-GCM</strong>
+              <span class="pillar-badge">Zero Plaintext Leak</span>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M239.43,133l-32-80a8,8,0,0,0-9.15-4.84L136,62V40a8,8,0,0,0-16,0V65.58L54.28,80.19a8,8,0,0,0-5.71,4.81l-32,80A8,8,0,0,0,16,168c0,23.16,24.75,32,40,32s40-8.84,40-32a8,8,0,0,0-.57-3L66.92,93.72,120,81.93V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.37l53.68-11.93L160.57,133a8,8,0,0,0-.57,3c0,23.16,24.75,32,40,32s40-8.84,40-32A8,8,0,0,0,239.43,133Z"/></svg>
+            </span>
+            <h3>Đối soát Khiếu nại &amp; Chống Lừa đảo Tay ba (ABC)</h3>
+            <p>Chủ tài khoản bị kẻ gian lợi dụng mô hình A–B–C hoặc giao dịch nhầm lẫn đã khắc phục có thể gửi yêu cầu đính chính trực tuyến và theo dõi trạng thái xử lý trong 24–48 giờ.</p>
+            <div class="pillar-fragment">
+              <strong>Cam kết tiếp nhận &amp; gỡ nhầm 0đ</strong>
+              <span class="pillar-badge">SLA 24–48 giờ</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: High-Load Architecture & Open REST API -->
+    <section class="section" id="kien-truc-api">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Kiến trúc chịu tải triệu truy vấn &amp; Open API cho bên thứ 3</h2>
+          <p>Tích hợp cảnh báo rủi ro gian lận trực tiếp vào sàn thương mại điện tử, ví điện tử, phần mềm bán hàng hoặc bot cộng đồng chỉ với một khóa <code>X-API-Key</code>.</p>
+        </div>
+
+        <div class="api-split">
+          <div class="arch-diagram" aria-label="Kiến trúc xử lý tốc độ cao">
+            <div class="arch-step">
+              <span class="arch-step__badge mono">L0</span>
+              <div>
+                <strong>OpenLiteSpeed Stateless Frontend &amp; CMSSO OAuth2</strong>
+                <span>Khách ẩn danh đọc trang với 0 khóa đĩa session, 0 Set-Cookie; đăng nhập một chạm qua <code>oauth2.chuongminh.com</code>.</span>
+              </div>
+            </div>
+            <div class="arch-step">
+              <span class="arch-step__badge mono">L1/L2</span>
+              <div>
+                <strong>Go Singleflight + Sharded RAM &amp; Redis 7 Cache</strong>
+                <span>32 phân vùng bộ nhớ đệm nội bộ kết hợp Redis RESP2 và Lua Rate Limiter chặn đứng bão truy vấn đồng thời dưới 0.3 ms.</span>
+              </div>
+            </div>
+            <div class="arch-step">
+              <span class="arch-step__badge mono">DB</span>
+              <div>
+                <strong>PostgreSQL Index-Only Scan &amp; Batch View Coalescer</strong>
+                <span>Chỉ mục Covering trên mã băm mù giúp kiểm tra hàng triệu bản ghi trên máy cấu hình thấp mà không gây khóa bảng.</span>
+              </div>
+            </div>
+            <div style="padding-top:4px;">
+              <a class="btn btn-secondary" href="https://togiac.com/developers">Đăng ký Khóa API miễn phí →</a>
+            </div>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel__bar">
+              <div class="code-tabs" role="tablist" aria-label="Ngôn ngữ mẫu tích hợp">
+                <button type="button" class="code-tab is-active" role="tab" aria-selected="true" data-sdk-lang="curl">cURL</button>
+                <button type="button" class="code-tab" role="tab" aria-selected="false" data-sdk-lang="js">JS</button>
+                <button type="button" class="code-tab" role="tab" aria-selected="false" data-sdk-lang="php">PHP</button>
+                <button type="button" class="code-tab" role="tab" aria-selected="false" data-sdk-lang="go">Go</button>
+                <button type="button" class="code-tab" role="tab" aria-selected="false" data-sdk-lang="python">Python</button>
+              </div>
+              <button type="button" class="code-copy-btn" id="btn-copy-sdk">Sao chép mã</button>
+            </div>
+            <pre><code id="sdk-code-output">curl -sS "https://api.l.lc/togiac/api/v1/open/lookup?q=190368889999&amp;page=1" \
+  -H "X-API-Key: tg_live_YOUR_API_KEY" \
+  -H "Accept: application/json"
+
+# Kết quả phản hồi (&lt; 1 ms từ Redis L1/L2):
+# {
+#   "match_mode": "exact_dossier",
+#   "overall_risk": "scam",
+#   "total_reports": 1,
+#   "primary_dossier": {
+#     "report_code": "TG-DEMO-101A",
+#     "identifier_masked": "1903****9999",
+#     "bank_code": "TCB",
+#     "amount_vnd": 48500000
+#   }
+# }</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Legal Transparency, FAQ & Closing -->
+    <section class="section section--alt" id="minh-bach">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Nguyên tắc minh bạch pháp lý &amp; câu hỏi thường gặp</h2>
+          <p>Tố Giác Số vận hành với vai trò cổng thông tin cảnh báo sớm từ cộng đồng, tôn trọng quyền suy đoán vô tội và bảo vệ người dùng chân chính.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>Kết quả trên Tố Giác Số có phải là kết luận của cơ quan điều tra không?</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>Không. Tố Giác Số và đơn vị phát triển Chương Minh Studio không phải cơ quan tố tụng. Các nhãn cảnh báo phản ánh mức độ trùng khớp với báo cáo chứng từ do người dùng đóng góp để cộng đồng thận trọng xác minh độc lập trước khi chuyển khoản.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Nếu số tài khoản hoặc SĐT của tôi bị kẻ gian lợi dụng lừa đảo tay ba (ABC) thì xử lý thế nào?</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>Bạn có thể gửi yêu cầu đối chiếu trực tiếp tại trang <a href="https://togiac.com/khieu-nai">Khiếu nại &amp; Đính chính</a> kèm sao kê hoặc căn cứ liên quan. Quy trình tiếp nhận, đối soát 24–48 giờ và gỡ/đính chính thông tin là <strong>hoàn toàn miễn phí (0đ)</strong> — tuyệt đối không qua bất kỳ trung gian thu phí nào.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Làm sao để đăng ký nhãn Thành viên uy tín hoặc Đối tác xác thực tích xanh?</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>Đăng nhập một chạm qua CMSSO trên <a href="https://togiac.com/tai-khoan#public-profile">Hồ sơ cá nhân</a>, cập nhật tiểu sử chuyên môn, tên miền website chính thức và bộ sưu tập hình ảnh hoạt động để Ban quản trị đối chiếu cấp nhãn miễn phí.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Doanh nghiệp và lập trình viên tích hợp API Tố Giác Số như thế nào?</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>Truy cập cổng <a href="https://togiac.com/developers">Khóa API &amp; Tích hợp</a> để khởi tạo khóa <code>tg_live_...</code> tự động, hỗ trợ cả kiểm tra đơn lẻ (<code>/api/v1/open/check</code>), tra cứu chi tiết có phân trang và kiểm tra hàng loạt (<code>batch-check</code> tối đa 50 định danh/lượt).</p>
+          </details>
+        </div>
+
+        <div class="close-banner">
+          <div>
+            <h3 class="close-banner__title">Kiểm tra 5 giây trước mỗi giao dịch để bảo vệ tài sản của bạn</h3>
+            <p>Truy cập miễn phí trên mọi thiết bị hoặc tích hợp trực tiếp Open REST API vào nền tảng của bạn ngay hôm nay.</p>
+          </div>
+          <div class="close-banner__actions">
+            <a class="btn btn-primary" href="https://togiac.com/">Mở cổng tra cứu</a>
+            <a class="btn btn-secondary" href="https://togiac.com/gui-to-giac">Gửi cảnh báo cộng đồng</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="closing" id="contact">
+    <div class="wrap closing__row">
+      <div>
+        <strong>Tố Giác Số</strong> · Một sản phẩm của <strong>Chương Minh Studio</strong>
+      </div>
+      <div class="closing__links">
+        <a href="https://togiac.com/">Trang chủ</a>
+        <a href="https://togiac.com/thanh-vien-uy-tin">Thành viên uy tín</a>
+        <a href="https://togiac.com/gui-to-giac">Gửi tố giác</a>
+        <a href="https://togiac.com/khieu-nai">Khiếu nại (0đ)</a>
+        <a href="https://togiac.com/developers">Open API</a>
+        <a href="https://togiac.com/phap-ly">Pháp lý &amp; Miễn trừ</a>
+        <a href="https://github.com/chuongminhofficial/togiac-com">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/landing.js" defer></script>
+</body>
+</html>

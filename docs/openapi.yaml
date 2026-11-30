@@ -1,0 +1,370 @@
+openapi: 3.1.0
+info:
+  title: Tố Giác Số (togiac.com) — Open REST API
+  version: 1.0.0
+  summary: Cổng tích hợp tra cứu cảnh báo lừa đảo giao dịch số & đồng bộ hồ sơ cộng đồng
+  description: |
+    Đặc tả OpenAPI 3.1 cho nền tảng **Tố Giác Số** (`https://togiac.com`), một sản phẩm của **Chương Minh Studio**.
+
+    - **Xác thực:** Mọi request gửi kèm Header `X-API-Key: tg_live_...` được cấp miễn phí qua CMSSO tại `https://togiac.com/developers`.
+    - **Bảo vệ quyền riêng tư:** Dữ liệu định danh trả về luôn tuân thủ cơ chế che khuất theo Nghị định 13/2023/NĐ-CP (`1903****9999`, `0356***299`, `Trần Q*** K**`).
+    - **Hiệu năng:** Được tăng tốc bởi Go `Singleflight` + Sharded RAM (L1) + Redis 7 (L2) với độ trễ trung bình dưới `1 ms`.
+  contact:
+    name: Chương Minh Studio — Tố Giác Số
+    url: https://togiac.com/developers
+  license:
+    name: MIT (Client SDK & Spec)
+    url: https://github.com/chuongminhofficial/togiac-com/blob/main/LICENSE
+
+servers:
+  - url: https://api.l.lc/togiac
+    description: Production Go API Gateway (Primary)
+  - url: https://togiac.com
+    description: Web Portal Reverse-Proxy
+
+security:
+  - ApiKeyAuth: []
+
+paths:
+  /api/v1/open/check:
+    get:
+      operationId: checkIdentifier
+      summary: Kiểm tra nhanh 1 định danh (SĐT, STK, CCCD, URL)
+      description: Trả về kết quả boolean `flagged` và mức rủi ro tổng hợp với độ trễ tối thiểu cho luồng thanh toán thời gian thực.
+      parameters:
+        - name: value
+          in: query
+          required: true
+          description: Số tài khoản ngân hàng, số điện thoại, CCCD 12 số hoặc tên miền cần kiểm tra (3–320 ký tự).
+          schema:
+            type: string
+            minLength: 3
+            maxLength: 320
+            example: "190368889999"
+      responses:
+        "200":
+          description: Kết quả kiểm tra nhanh định danh
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuickCheckResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+
+  /api/v1/open/batch-check:
+    post:
+      operationId: batchCheckIdentifiers
+      summary: Kiểm tra hàng loạt tối đa 50 định danh/lượt
+      description: Phù hợp cho đối soát danh sách đơn hàng COD, danh sách thụ hưởng chi lương/hoàn tiền hoặc rà soát định kỳ.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [values]
+              properties:
+                values:
+                  type: array
+                  minItems: 1
+                  maxItems: 50
+                  items:
+                    type: string
+                  example:
+                    - "190368889999"
+                    - "0356123299"
+                    - "dichvucong-capnhat-vneid.com"
+      responses:
+        "200":
+          description: Kết quả đối soát lô định danh
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count, results]
+                properties:
+                  count:
+                    type: integer
+                    example: 3
+                  results:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/BatchCheckItem"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+
+  /api/v1/open/lookup:
+    get:
+      operationId: lookupDossiers
+      summary: Tra cứu chi tiết chuẩn SERP kèm hồ sơ khớp chính xác & liên quan
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: Từ khóa tra cứu (STK, SĐT, CCCD, mã biên bản `TG-...`, tên chủ thể hoặc chuỗi VietQR).
+          schema:
+            type: string
+            example: "190368889999"
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: per_page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 30
+            default: 10
+      responses:
+        "200":
+          description: Kết quả tra cứu chi tiết và danh sách phân trang
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LookupResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+
+  /api/v1/open/dossiers/{code}:
+    get:
+      operationId: getDossierByCode
+      summary: Lấy chi tiết 1 biên bản cảnh báo theo mã hồ sơ
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "TG-DEMO-101A"
+      responses:
+        "200":
+          description: Chi tiết biên bản cảnh báo đã duyệt công khai
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DossierSummary"
+        "404":
+          description: Không tìm thấy biên bản công khai tương ứng
+
+  /api/v1/open/feed:
+    get:
+      operationId: listPublicFeed
+      summary: Đồng bộ luồng hồ sơ cảnh báo mới nhất / phổ biến
+      parameters:
+        - name: filter
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [latest, popular, images]
+            default: latest
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: per_page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 10
+      responses:
+        "200":
+          description: Danh sách phân trang hồ sơ cảnh báo đã duyệt
+
+  /api/v1/open/reports:
+    post:
+      operationId: submitPartnerReport
+      summary: Gửi đơn phản ánh gian lận từ hệ thống đối tác vào hàng đợi xét duyệt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PartnerReportInput"
+      responses:
+        "201":
+          description: Đã tiếp nhận đơn vào hàng đợi xét duyệt
+
+  /api/v1/open/usage:
+    get:
+      operationId: getApiKeyUsage
+      summary: Kiểm tra hạn mức (RPM, Ngày, Tháng) của khóa API hiện tại
+      responses:
+        "200":
+          description: Thông tin định mức và số lượt đã sử dụng
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: Khóa tích hợp có tiền tố `tg_live_` tạo tại `https://togiac.com/developers`.
+
+  responses:
+    BadRequest:
+      description: Tham số đầu vào hoặc JSON không hợp lệ
+    Unauthorized:
+      description: Thiếu, sai hoặc đã thu hồi khóa `X-API-Key`
+    RateLimited:
+      description: Vượt giới hạn RPM hoặc hạn mức ngày/tháng của khóa API
+
+  schemas:
+    QuickCheckResponse:
+      type: object
+      required:
+        - entity_type
+        - identifier_masked
+        - flagged
+        - risk_level
+        - approved_reports
+        - total_amount_vnd
+      properties:
+        entity_type:
+          type: string
+          example: "bank_account"
+        identifier_masked:
+          type: string
+          example: "1903****9999"
+        flagged:
+          type: boolean
+          example: true
+        risk_level:
+          type: string
+          enum: [safe, suspicious, scam]
+          example: "scam"
+        approved_reports:
+          type: integer
+          example: 1
+        latest_code:
+          type: string
+          example: "TG-DEMO-101A"
+        total_amount_vnd:
+          type: integer
+          format: int64
+          example: 48500000
+
+    BatchCheckItem:
+      type: object
+      required: [value, entity_type, identifier_masked, flagged, risk_level, approved_reports]
+      properties:
+        value:
+          type: string
+          example: "190368889999"
+        entity_type:
+          type: string
+          example: "bank_account"
+        identifier_masked:
+          type: string
+          example: "1903****9999"
+        flagged:
+          type: boolean
+          example: true
+        risk_level:
+          type: string
+          enum: [safe, suspicious, scam]
+          example: "scam"
+        approved_reports:
+          type: integer
+          example: 1
+        latest_code:
+          type: string
+          example: "TG-DEMO-101A"
+
+    DossierSummary:
+      type: object
+      properties:
+        report_code:
+          type: string
+          example: "TG-DEMO-101A"
+        entity_type:
+          type: string
+          example: "bank_account"
+        bank_code:
+          type: string
+          example: "TCB"
+        identifier_masked:
+          type: string
+          example: "1903****9999"
+        subject_name_masked:
+          type: string
+          example: "Trần Q*** K**"
+        scam_category:
+          type: string
+          example: "ctv_don_hang_ao"
+        amount_vnd:
+          type: integer
+          format: int64
+          example: 48500000
+        risk_level:
+          type: string
+          example: "scam"
+        description_sanitized:
+          type: string
+
+    LookupResponse:
+      type: object
+      properties:
+        match_mode:
+          type: string
+          enum: [exact_dossier, related_list, empty]
+          example: "exact_dossier"
+        overall_risk:
+          type: string
+          enum: [safe, suspicious, scam]
+          example: "scam"
+        total_reports:
+          type: integer
+          example: 1
+        primary_dossier:
+          $ref: "#/components/schemas/DossierSummary"
+
+    PartnerReportInput:
+      type: object
+      required: [identifier, description]
+      properties:
+        identifier:
+          type: string
+          minLength: 3
+          example: "190368889999"
+        entity_type:
+          type: string
+          example: "bank_account"
+        bank_code:
+          type: string
+          example: "TCB"
+        subject_name:
+          type: string
+          example: "Nguyen Van A"
+        scam_category:
+          type: string
+          example: "gia_mao_thuong_hieu"
+        amount_vnd:
+          type: integer
+          format: int64
+          example: 2500000
+        incident_date:
+          type: string
+          example: "2026-11-30"
+        description:
+          type: string
+          minLength: 20
+          example: "Đối tượng gửi link thanh toán giả mạo yêu cầu chuyển khoản đặt cọc đơn hàng."
